@@ -1,7 +1,7 @@
 //make the product card generic (accepts attributes for its name, image, ..etc)
 //add the css required and add a click event listener to change the button to counter.
 //add the custom event that will be trigerred when the button is clicked or the counter is changed.
-
+import { AddToCartEvent } from "../../utils/events.js";
 
 const MOBILE_WIDTH = 500;
 const TABLET_WIDTH = 1024;
@@ -15,9 +15,13 @@ const TABLET_IMAGE_HEIGHT = 424;
 const DESKTOP_IMAGE_WIDTH = 502;
 const DESKTOP_IMAGE_HEIGHT = 480;
 
+let buttonCounter = 1;
+
 class ProductCard extends HTMLElement {
 
     jsonData: JsonData | undefined;
+    buttonId = buttonCounter++;
+
     constructor() {
         super();
     }
@@ -53,7 +57,7 @@ class ProductCard extends HTMLElement {
                     <img src="${imgDesktop}" alt="" width="${DESKTOP_IMAGE_WIDTH}" height="${DESKTOP_IMAGE_HEIGHT}">
                 </picture>
 
-					<button class="dessert-card-button"> <img src="./assets/images/icon-add-to-cart.svg" alt=""
+					<button id="${this.buttonId}" class="dessert-card-button"> <img src="./assets/images/icon-add-to-cart.svg" alt=""
 							width="21" height="20"> Add to Cart</button>
 
 				</div>
@@ -69,7 +73,20 @@ class ProductCard extends HTMLElement {
 
 
 		</article>`;
+
     }
+
+    addButtonDispatcher(element:HTMLElement){
+        document.querySelector(`[id = "${this.buttonId}"]`)?.addEventListener('click', () => {
+            
+            if(this.jsonData)
+                element.dispatchEvent(new AddToCartEvent(this.jsonData, 1));
+
+        })
+
+    }
+
+
 }
 
 export { ProductCard };

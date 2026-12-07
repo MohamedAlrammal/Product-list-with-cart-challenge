@@ -1,1 +1,1 @@
-{"version":3,"file":"events.d.ts","sourceRoot":"","sources":["../../src/utils/events.ts"],"names":[],"mappings":"AAGA,cAAM,cAAe,SAAQ,KAAK;;gBAIlB,IAAI,EAAC,QAAQ;IAKzB,IAAI,IAAI,yBAEP;CACJ"}
+{"version":3,"file":"events.d.ts","sourceRoot":"","sources":["../../src/utils/events.ts"],"names":[],"mappings":"AAGA,cAAM,cAAe,SAAQ,KAAK;;gBAKlB,IAAI,EAAC,QAAQ,EAAE,QAAQ,EAAC,MAAM;IAM1C,IAAI,IAAI,yBAEP;IAED,IAAI,QAAQ,uBAEX;CACJ;AAED,OAAO,EAAE,cAAc,EAAE,CAAA"}

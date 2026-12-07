@@ -1,1 +1,1 @@
-{"version":3,"file":"ProductCart.d.ts","sourceRoot":"","sources":["../../../src/components/ProductCart/ProductCart.ts"],"names":[],"mappings":"AAEA,cAAM,WAAY,SAAQ,WAAW;;IAMjC,iBAAiB;CAYpB;AAED,OAAO,EAAE,WAAW,EAAE,CAAA"}
+{"version":3,"file":"ProductCart.d.ts","sourceRoot":"","sources":["../../../src/components/ProductCart/ProductCart.ts"],"names":[],"mappings":"AAEA,cAAM,WAAY,SAAQ,WAAW;IAEjC,QAAQ,EAAE;QAAE,IAAI,EAAE,MAAM,CAAC;QAAC,KAAK,EAAE,MAAM,CAAC;QAAC,GAAG,EAAE,MAAM,CAAA;KAAE,EAAE,CAAC;;IAOzD,iBAAiB;CAwEpB;AAiBD,OAAO,EAAE,WAAW,EAAE,CAAA"}

@@ -52,6 +52,7 @@ main{
     row-gap: 2.25rem;
     width: min(52rem, 90vw);
     place-items: center;
+    min-height: 100vh;
 }
 
 .dessert-list h1{
@@ -81,6 +82,13 @@ main{
     position: relative;
     box-sizing: border-box;
     display: flex;
+    flex-shrink: 0;
+}
+
+.dessert-image-button img{
+    display: block;
+    max-width: 100%;
+    height: auto;
 }
 
 .dessert-card img{
@@ -139,14 +147,14 @@ main{
 }
 
 .cart{
-    height: min-content;
-    width: 28rem;
+    height: 20rem;
+    width: min-content;
     box-sizing: border-box;
     padding: 2rem;
     background-color: white;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    /* align-items: center; */
     
 }
 
@@ -157,4 +165,50 @@ main{
 
 .cart p{
     color: var(--rose-500);
+    align-self: center;
 }
+
+.cart .cart-element-info{
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.cart button{
+    align-self: center;
+} 
+
+.cart img{
+    align-self: center;
+}
+
+.cart-full{
+    height: 20rem;
+    width: 20rem;
+    box-sizing: border-box;
+    padding: 2rem;
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    overflow: scroll;
+}
+
+.cart-full h2{
+    align-self: flex-start;
+    color: var(--red);
+}
+
+.cart-full .cart-element{
+    display: flex;
+    border-bottom: 1px solid var(--rose-100);
+}
+
+.cart-full .cart-element-info{
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.cart-full button{
+    align-self: center;
+} 
