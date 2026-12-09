@@ -6,6 +6,8 @@ declare class ProductCart extends HTMLElement {
     }[];
     constructor();
     connectedCallback(): void;
+    render(): void;
+    cancelEvent(event: Event): void;
 }
 export { ProductCart };
 //# sourceMappingURL=ProductCart.d.ts.map

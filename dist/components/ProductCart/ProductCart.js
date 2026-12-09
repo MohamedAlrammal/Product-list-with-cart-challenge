@@ -5,7 +5,22 @@ class ProductCart extends HTMLElement {
         this.products = [];
     }
     connectedCallback() {
-        this.innerHTML = `<article class="cart">
+        this.render();
+        this.addEventListener('addToCartEvent', (event) => {
+            const result = this.products.find((val) => val.name == event.data?.name);
+            if (result != undefined) {
+                result.qty += 1;
+            }
+            else if (event.data != undefined) {
+                let newProduct = { name: event.data.name, price: event.data.price, qty: 1 };
+                this.products.push(newProduct);
+            }
+            this.render();
+        });
+    }
+    render() {
+        if (this.products.length == 0) {
+            this.innerHTML = `<article class="cart">
 
 			<h2>Your Cart (0)</h2>
 
@@ -14,70 +29,63 @@ class ProductCart extends HTMLElement {
 			<p>Your added items will appear here</p>
 
 		</article>`;
-        this.addEventListener('addToCartEvent', (event) => {
-            const result = this.products.find((val) => val.name == event.data?.name);
-            if (this.products.length == 0) {
-                this.innerHTML = `<article class="cart-full">
-                <h2>Your Cart (${this.products.length})</h2>
-                
-
-                
+        }
+        else {
+            this.innerHTML = `<article class="cart-full">
+                <h2>Your Cart (${this.products.reduce((acc, curr) => acc + curr.qty, 0)})</h2>
+                <div class="cart-items-list"></div>
+                <div class="cart-element-order-total">
+                    <span>Order Total</span>
+                    <span class="order-total-text">$${this.products.reduce((acc, curr) => acc + curr.price * curr.qty, 0).toFixed(2)}</span>
+                </div>
+                <div class="cart-element-carbon-neutral">
+                   <img src="./assets/images/icon-carbon-neutral.svg"> 
+                   <p>This is a <b>carbon-neutral</b> delivery</p>
+                </div>
+                <button class="cart-full-confirm-button">Confirm Order</button>
             </article>`;
-            }
-            if (result != undefined) {
-                result.qty += 1;
-                for (let cart_element_info of this.querySelectorAll(".cart-element-info")) {
-                    if (cart_element_info.querySelector("h3")?.textContent == result.name) {
-                        let description = cart_element_info.querySelector("span");
-                        if (description != null) {
-                            description.textContent = `${result.qty}x @$${result.price.toFixed(2)} @$${(result.qty * result.price).toFixed(2)}`;
-                        }
-                    }
-                }
-            }
-            else if (event.data != undefined) {
-                let newProduct = { name: event.data.name, price: event.data.price, qty: 1 };
-                this.products.push(newProduct);
-                //add the new product:
-                const cart_element = document.createElement("div");
-                cart_element.className = "cart-element";
-                const cart_element_info = document.createElement("div");
-                cart_element_info.className = "cart-element-info";
-                const header = document.createElement("h3");
-                const description = document.createElement("span");
-                description.className = "cart-element-number";
-                const cancelButton = document.createElement("button");
-                const cancelImage = document.createElement("img");
-                cancelButton.appendChild(cancelImage);
-                cancelImage.setAttribute("src", "./assets/images/icon-remove-item.svg");
-                header.textContent = event.data.name;
-                description.textContent = `${newProduct.qty}x @$${newProduct.price.toFixed(2)} @$${(newProduct.qty * newProduct.price).toFixed(2)}`;
-                cart_element_info.appendChild(header);
-                cart_element_info.appendChild(description);
-                cart_element.appendChild(cart_element_info);
-                cart_element.appendChild(cancelButton);
-                const cart = document.querySelector(".cart-full h2");
-                cart?.after(cart_element);
-                if (cart != null) {
-                    cart.textContent = `Your Cart (${this.products.length})`;
-                }
-            }
-        });
-        // const cartElement = document.createElement();
+        }
+        for (let i = 0; i < this.products.length; i++) {
+            let newProduct = this.products[i];
+            const cartElement = document.createElement("div");
+            const cartElementInfo = document.createElement("div");
+            const header = document.createElement("h3");
+            const quantity = document.createElement("span");
+            const price = document.createElement("span");
+            const totalPrice = document.createElement("span");
+            const cancelButton = document.createElement("button");
+            // const cancelImage = document.createElement("img");
+            const description = document.createElement("div");
+            header.className = "cart-element-header";
+            cartElement.className = "cart-element";
+            cartElementInfo.className = "cart-element-info";
+            quantity.className = "cart-element-quantity";
+            price.className = "cart-element-price";
+            totalPrice.className = "cart-element-total-price";
+            cancelButton.className = "cart-element-cancel-button";
+            description.className = "cart-element-description";
+            header.textContent = newProduct.name;
+            quantity.textContent = `${newProduct.qty}x`;
+            price.textContent = `@$${newProduct.price.toFixed(2)}`;
+            totalPrice.textContent = `$${(newProduct.price * newProduct.qty).toFixed(2)}`;
+            description.appendChild(quantity);
+            description.appendChild(price);
+            description.appendChild(totalPrice);
+            cancelButton.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="none" viewBox="0 0 10 10">
+            <path fill="currentColor" d="M8.375 9.375 5 6 1.625 9.375l-1-1L4 5 .625 1.625l1-1L5 4 8.375.625l1 1L6 5l3.375 3.375-1 1Z"/>
+            </svg>`;
+            // cancelButton.appendChild(cancelImage);
+            // cancelImage.setAttribute("src", "./assets/images/icon-remove-item.svg");
+            cartElementInfo.appendChild(header);
+            cartElementInfo.appendChild(description);
+            cartElement.appendChild(cartElementInfo);
+            cartElement.appendChild(cancelButton);
+            const cart = document.querySelector(".cart-items-list");
+            cart?.appendChild(cartElement);
+        }
+    }
+    cancelEvent(event) {
     }
 }
-/*
-<article class="cart-full">
-                <div class="cart-element-info">
-
-                    <h3>Classic Tiramisu</h3>
-
-                    <span class="cart-element-number">2x @$5.00 @$10.00</span>
-
-                </div>
-
-                <button><img src="./assets/images/icon-remove-item.svg"></button>
-            </article>
- */
 export { ProductCart };
 //# sourceMappingURL=ProductCart.js.map
