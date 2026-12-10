@@ -49,7 +49,7 @@ class ProductCart extends HTMLElement {
                     <span class="order-total-text">$${this.products.reduce((acc, curr) => acc + curr.price * curr.qty, 0).toFixed(2)}</span>
                 </div>
                 <div class="cart-element-carbon-neutral">
-                   <img src="./assets/images/icon-carbon-neutral.svg"> 
+                   <img src="./assets/images/icon-carbon-neutral.svg" alt=""> 
                    <p>This is a <b>carbon-neutral</b> delivery</p>
                 </div>
                 <button class="cart-full-confirm-button">Confirm Order</button>
