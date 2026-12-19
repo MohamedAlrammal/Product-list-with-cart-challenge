@@ -1,4 +1,5 @@
 import { AddToCartEvent } from "../../utils/events.js";
+import { ProductCard } from "../ProductCard/ProductCard.js";
 
 class ProductCart extends HTMLElement {
 
@@ -17,8 +18,11 @@ class ProductCart extends HTMLElement {
         this.addEventListener('addToCartEvent', (event: AddToCartEvent) => {
             const result = this.products.find((val) => val.name == event.data?.name);
 
-            if (result != undefined) {
-                result.qty += 1;
+            if (result != undefined && event.quantity != undefined) {
+                result.qty += event.quantity;
+                if(result.qty == 0){
+                    this.products = this.products.filter((product) => result.name != product.name);
+                }
             } else if (event.data != undefined) {
                 let newProduct = { name: event.data.name, price: event.data.price, qty: 1 };
                 this.products.push(newProduct);

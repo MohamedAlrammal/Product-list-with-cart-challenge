@@ -8,8 +8,11 @@ class ProductCart extends HTMLElement {
         this.render();
         this.addEventListener('addToCartEvent', (event) => {
             const result = this.products.find((val) => val.name == event.data?.name);
-            if (result != undefined) {
-                result.qty += 1;
+            if (result != undefined && event.quantity != undefined) {
+                result.qty += event.quantity;
+                if (result.qty == 0) {
+                    this.products = this.products.filter((product) => result.name != product.name);
+                }
             }
             else if (event.data != undefined) {
                 let newProduct = { name: event.data.name, price: event.data.price, qty: 1 };
@@ -39,7 +42,7 @@ class ProductCart extends HTMLElement {
                     <span class="order-total-text">$${this.products.reduce((acc, curr) => acc + curr.price * curr.qty, 0).toFixed(2)}</span>
                 </div>
                 <div class="cart-element-carbon-neutral">
-                   <img src="./assets/images/icon-carbon-neutral.svg"> 
+                   <img src="./assets/images/icon-carbon-neutral.svg" alt=""> 
                    <p>This is a <b>carbon-neutral</b> delivery</p>
                 </div>
                 <button class="cart-full-confirm-button">Confirm Order</button>
@@ -54,7 +57,6 @@ class ProductCart extends HTMLElement {
             const price = document.createElement("span");
             const totalPrice = document.createElement("span");
             const cancelButton = document.createElement("button");
-            // const cancelImage = document.createElement("img");
             const description = document.createElement("div");
             header.className = "cart-element-header";
             cartElement.className = "cart-element";
@@ -71,11 +73,10 @@ class ProductCart extends HTMLElement {
             description.appendChild(quantity);
             description.appendChild(price);
             description.appendChild(totalPrice);
+            //puuting the inner "x" image
             cancelButton.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="none" viewBox="0 0 10 10">
             <path fill="currentColor" d="M8.375 9.375 5 6 1.625 9.375l-1-1L4 5 .625 1.625l1-1L5 4 8.375.625l1 1L6 5l3.375 3.375-1 1Z"/>
             </svg>`;
-            // cancelButton.appendChild(cancelImage);
-            // cancelImage.setAttribute("src", "./assets/images/icon-remove-item.svg");
             cartElementInfo.appendChild(header);
             cartElementInfo.appendChild(description);
             cartElement.appendChild(cartElementInfo);
