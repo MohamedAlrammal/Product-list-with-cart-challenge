@@ -1,7 +1,7 @@
 import { AddToCartEvent } from "../utils/events.js";
 
 declare global {
-    interface HTMLElementEventMap {
+    interface ElementEventMap {
         addToCartEvent: AddToCartEvent;
     }
 }

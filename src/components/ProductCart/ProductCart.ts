@@ -1,9 +1,11 @@
 import { AddToCartEvent } from "../../utils/events.js";
 import { ProductCard } from "../ProductCard/ProductCard.js";
 
+type Product = { name: string, price: number, qty: number };
+
 class ProductCart extends HTMLElement {
 
-    products: { name: string, price: number, qty: number }[];
+    products: Product[];
 
     constructor() {
         super();
@@ -20,7 +22,7 @@ class ProductCart extends HTMLElement {
 
             if (result != undefined && event.quantity != undefined) {
                 result.qty += event.quantity;
-                if(result.qty == 0){
+                if (result.qty == 0) {
                     this.products = this.products.filter((product) => result.name != product.name);
                 }
             } else if (event.data != undefined) {
@@ -82,6 +84,8 @@ class ProductCart extends HTMLElement {
             description.className = "cart-element-description"
 
 
+            this.cancelEvent(this.products[i], cancelButton);
+
             header.textContent = newProduct.name;
             quantity.textContent = `${newProduct.qty}x`;
             price.textContent = `@$${newProduct.price.toFixed(2)}`;
@@ -108,8 +112,26 @@ class ProductCart extends HTMLElement {
     }
 
 
-    cancelEvent(event: Event) {
-
+    cancelEvent(product: Product, button: HTMLButtonElement) {
+        const cards = document.querySelectorAll(".dessert-card");
+        for (let card of cards) {
+            if (card.querySelector(".dessert-name")?.textContent == product.name) {
+                button.addEventListener('click', () => {
+                    const jsonData = {
+                        ...product, image: {
+                            thumbnail: "",
+                            mobile: "",
+                            tablet: "",
+                            desktop: ""
+                        },
+                        category: ""
+                    }
+                    card.dispatchEvent(new AddToCartEvent(jsonData, -1 * product.qty));
+                    this.products = this.products.filter((val) => val != product);
+                    this.render();
+                });
+            }
+        }
     }
 }
 

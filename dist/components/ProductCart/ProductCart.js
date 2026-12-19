@@ -1,3 +1,4 @@
+import { AddToCartEvent } from "../../utils/events.js";
 class ProductCart extends HTMLElement {
     products;
     constructor() {
@@ -66,6 +67,7 @@ class ProductCart extends HTMLElement {
             totalPrice.className = "cart-element-total-price";
             cancelButton.className = "cart-element-cancel-button";
             description.className = "cart-element-description";
+            this.cancelEvent(this.products[i], cancelButton);
             header.textContent = newProduct.name;
             quantity.textContent = `${newProduct.qty}x`;
             price.textContent = `@$${newProduct.price.toFixed(2)}`;
@@ -85,7 +87,26 @@ class ProductCart extends HTMLElement {
             cart?.appendChild(cartElement);
         }
     }
-    cancelEvent(event) {
+    cancelEvent(product, button) {
+        const cards = document.querySelectorAll(".dessert-card");
+        for (let card of cards) {
+            if (card.querySelector(".dessert-name")?.textContent == product.name) {
+                button.addEventListener('click', () => {
+                    const jsonData = {
+                        ...product, image: {
+                            thumbnail: "",
+                            mobile: "",
+                            tablet: "",
+                            desktop: ""
+                        },
+                        category: ""
+                    };
+                    card.dispatchEvent(new AddToCartEvent(jsonData, -1 * product.qty));
+                    this.products = this.products.filter((val) => val != product);
+                    this.render();
+                });
+            }
+        }
     }
 }
 export { ProductCart };

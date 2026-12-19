@@ -1,13 +1,14 @@
+type Product = {
+    name: string;
+    price: number;
+    qty: number;
+};
 declare class ProductCart extends HTMLElement {
-    products: {
-        name: string;
-        price: number;
-        qty: number;
-    }[];
+    products: Product[];
     constructor();
     connectedCallback(): void;
     render(): void;
-    cancelEvent(event: Event): void;
+    cancelEvent(product: Product, button: HTMLButtonElement): void;
 }
 export { ProductCart };
 //# sourceMappingURL=ProductCart.d.ts.map

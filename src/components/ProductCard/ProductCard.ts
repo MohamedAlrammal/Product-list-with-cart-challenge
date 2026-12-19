@@ -106,6 +106,13 @@ class ProductCard extends HTMLElement {
 
         document.querySelector(`[id = "${this.cardId}"] picture`)?.after(this.addToCartButton);
 
+        this.querySelector(".dessert-card")?.addEventListener('addToCartEvent', (event: AddToCartEvent) => {
+            if(event && event.quantity){
+                this.quantity += event.quantity;
+                this.renderButton();
+            }
+        })
+
     }
 
     addButtonDispatcher(element:HTMLElement){
